@@ -4,8 +4,6 @@ API routes for Admin users to manage alerts.
 from typing import List, Optional
 from fastapi import APIRouter, Depends, HTTPException, status, Query
 from sqlalchemy.orm import Session
-
-# --- Real Imports ---
 from src.api.dependencies import get_db
 from src.services.alert_service import AlertService
 from src.models.alert import SeverityEnum
@@ -14,7 +12,7 @@ from .schemas import AlertCreateModel, AlertUpdateModel, AlertResponseModel
 router = APIRouter(
     prefix="/admin/alerts",
     tags=["Admin"],
-    # dependencies=[Depends(get_current_admin_user)] # For future authentication
+
 )
 
 @router.post("/", response_model=AlertResponseModel, status_code=status.HTTP_201_CREATED)

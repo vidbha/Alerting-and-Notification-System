@@ -6,10 +6,7 @@ successfully dispatched to a user.
 """
 from datetime import datetime
 from sqlalchemy import Column, Integer, String, DateTime, ForeignKey
-
-# In a real application, this Base would be in a central database.py file
-# from .database import Base
-from src.database import Base # Import the central Base object
+from src.database import Base
 
 
 class NotificationDelivery(Base):
@@ -25,7 +22,7 @@ class NotificationDelivery(Base):
     user_id = Column(Integer, ForeignKey("users.id"), nullable=False, index=True)
     alert_id = Column(Integer, ForeignKey("alerts.id"), nullable=False, index=True)
 
-    # The channel used for this delivery, e.g., "IN_APP", "EMAIL"
+
     channel = Column(String(20), nullable=False)
 
     sent_at = Column(DateTime, nullable=False, default=datetime.utcnow, index=True)

@@ -5,8 +5,6 @@ import uvicorn
 from src.app import app
 from src.database import engine, Base
 
-# Create all database tables based on the models
-# This should be done carefully in production (e.g., using Alembic for migrations)
 print("Creating database tables...")
 Base.metadata.create_all(bind=engine)
 

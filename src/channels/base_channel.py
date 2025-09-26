@@ -7,14 +7,9 @@ Any new notification channel (e.g., Email, SMS) must inherit from
 INotificationChannel and implement the `send` method.
 """
 from abc import ABC, abstractmethod
-
-# --- Placeholder Imports for Type Hinting ---
-# In a real application, you would import your actual User and Alert models.
-# from src.models.user import User
-# from src.models.alert import Alert
 from src.models.user import User
 from src.models.alert import Alert
-# --- End Placeholder Imports ---
+
 
 
 class INotificationChannel(ABC):

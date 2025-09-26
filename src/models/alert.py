@@ -14,10 +14,7 @@ from sqlalchemy import (
     Enum
 )
 from sqlalchemy.orm import relationship
-
-# In a real application, this Base would be in a central database.py file
-# from .database import Base
-from src.database import Base # Import the central Base object
+from src.database import Base 
 
 
 class SeverityEnum(str, enum.Enum):
@@ -70,12 +67,8 @@ class AlertVisibility(Base):
     id = Column(Integer, primary_key=True, index=True)
     alert_id = Column(Integer, ForeignKey("alerts.id"), nullable=False)
 
-    # --- Targeting Rules ---
-    # A rule can be org-wide, or target a specific team or user.
     organization_wide = Column(Boolean, default=False)
     team_id = Column(Integer, ForeignKey("teams.id"), nullable=True)
     user_id = Column(Integer, ForeignKey("users.id"), nullable=True)
 
-    # --- Relationships ---
-    # Defines the many-to-one relationship from AlertVisibility back to Alert
     alert = relationship("Alert", back_populates="visibility_rules")

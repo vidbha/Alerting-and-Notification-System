@@ -6,8 +6,6 @@ system-wide metrics for the analytics dashboard.
 """
 from sqlalchemy.orm import Session
 from sqlalchemy import func
-
-# --- Real Imports ---
 from src.models.alert import Alert, SeverityEnum
 from src.models.notification_delivery import NotificationDelivery
 from src.models.user_alert_preference import UserAlertPreference, UserAlertStatusEnum

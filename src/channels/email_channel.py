@@ -4,14 +4,8 @@ Concrete implementation of the notification channel for Email delivery.
 NOTE: This is a placeholder for future implementation.
 """
 from .base_channel import INotificationChannel
-
-# --- Placeholder Imports for Type Hinting ---
-# In a real application, you would import your actual User and Alert models.
-# from src.models.user import User
-# from src.models.alert import Alert
 from src.models.user import User
 from src.models.alert import Alert
-# --- End Placeholder Imports ---
 
 
 class EmailChannel(INotificationChannel):
@@ -47,7 +41,6 @@ class EmailChannel(INotificationChannel):
             alert: The alert object containing the message title and body.
         """
         try:
-            # For now, we simulate the action with a detailed print statement.
             print(
                 f"    -> [EmailChannel] Simulating sending email to '{user.name}' at '{user.email}'..."
             )
@@ -56,6 +49,6 @@ class EmailChannel(INotificationChannel):
             print("    -> [EmailChannel] Email sent successfully (simulation).")
 
         except Exception as e:
-            # In a real app, handle exceptions from the email service API.
+          
             print(f"    -> [EmailChannel] FAILED to send email to {user.email}. Error: {e}")
             raise

@@ -2,8 +2,6 @@
 Concrete implementation of the notification channel for In-App delivery.
 """
 from sqlalchemy.orm import Session
-
-# --- Real Imports ---
 from .base_channel import INotificationChannel
 from src.models.user import User
 from src.models.alert import Alert
@@ -30,8 +28,7 @@ class InAppChannel(INotificationChannel):
         a live notification to the user's browser.
         """
         try:
-            # The actual database record creation is handled by the NotificationDispatcher.
-            # This method just needs to confirm that the send operation for this channel was invoked.
+
             print(
                 f"    -> [InAppChannel] Dispatching In-App notification for user '{user.name}' "
                 f"for alert '{alert.title}'."

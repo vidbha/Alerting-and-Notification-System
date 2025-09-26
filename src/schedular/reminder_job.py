@@ -9,8 +9,6 @@ import os
 current_dir = os.path.dirname(os.path.abspath(__file__))
 src_dir = os.path.abspath(os.path.join(current_dir, '..', '..'))
 sys.path.append(src_dir)
-
-# --- Real Imports ---
 from src.database import SessionLocal
 from src.services.notification_dispatcher import NotificationDispatcher
 from src.channels.in_app_channel import InAppChannel

@@ -9,8 +9,6 @@ import os
 
 # --- Path Setup ---
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), 'src')))
-
-# --- Real Imports ---
 from src.database import SessionLocal, engine, Base
 from src.models.user import User, Team
 
@@ -82,4 +80,3 @@ def seed_data():
 if __name__ == "__main__":
     seed_data()
 
-### ## Now, for the Final Time: A Clean Run

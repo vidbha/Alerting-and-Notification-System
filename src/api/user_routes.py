@@ -4,8 +4,6 @@ API routes for End Users to view and manage their notifications.
 from typing import List
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
-
-# --- Real Imports ---
 from src.api.dependencies import get_db, get_current_user
 from src.services.user_preference_service import UserPreferenceService
 from src.models.user import User

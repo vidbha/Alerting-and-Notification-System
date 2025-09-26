@@ -7,11 +7,7 @@ and deleting alerts. It interacts directly with the database models.
 from typing import List, Optional
 from datetime import datetime
 from sqlalchemy.orm import Session
-
-# --- Real Imports ---
 from src.models.alert import Alert, AlertVisibility, SeverityEnum
-# We'll assume Pydantic schemas are defined in a separate file, e.g., src/api/schemas.py
-# from src.api.schemas import AlertCreateModel, AlertUpdateModel
 
 
 class AlertService:
